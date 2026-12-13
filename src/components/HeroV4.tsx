@@ -90,7 +90,11 @@ const HeroV4 = () => {
           </div>
 
           {/* 2) Título en 2 líneas */}
-          <h1 className="font-display font-extrabold leading-[0.92] tracking-[0.005em] text-white uppercase" style={{ fontSize: 'clamp(3rem, 15vw, 4rem)' }}>
+          <h1 className="font-display font-extrabold leading-[0.92] tracking-[0.005em] text-white uppercase lg:block hidden" style={{ fontSize: 'clamp(3.5rem, min(7.5vw, 12svh), 6.5rem)' }}>
+            <span className="block whitespace-nowrap">ALIANZA LIMA</span>
+            <span className="block text-[#8FB0FF] whitespace-nowrap">SJM</span>
+          </h1>
+          <h1 className="font-display font-extrabold leading-[0.92] tracking-[0.005em] text-white uppercase lg:hidden" style={{ fontSize: 'clamp(3rem, 15vw, 4rem)' }}>
             <span className="block whitespace-nowrap">ALIANZA LIMA</span>
             <span className="block text-[#8FB0FF] whitespace-nowrap">SJM</span>
           </h1>
@@ -130,7 +134,7 @@ const HeroV4 = () => {
         <div className="pb-12" style={{ marginTop: 'clamp(40px, 6svh, 64px)' }}>
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-3 lg:gap-5 items-stretch">
             {/* Tarjeta 1: Buscador por año - ocupa 2 columnas en móvil */}
-            <div className="stat-card stat-card-animate col-span-2 sm:col-span-1 lg:col-span-1" style={{ animationDelay: '0ms', padding: '18px' }}>
+            <div className="stat-card stat-card-animate col-span-2 sm:col-span-1 lg:col-span-1 p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '0ms' }}>
               <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Calendar size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
@@ -161,7 +165,7 @@ const HeroV4 = () => {
             </div>
 
             {/* Tarjeta 2: Edades */}
-            <div className="stat-card stat-card-animate" style={{ animationDelay: '80ms', padding: '18px' }}>
+            <div className="stat-card stat-card-animate p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '80ms' }}>
               <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Users size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
@@ -171,12 +175,12 @@ const HeroV4 = () => {
                 </span>
               </div>
               <div className="w-full h-px bg-[rgba(255,255,255,0.08)]" />
-              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px]">{rangoEdades}</p>
-              <p className="font-sans text-[13px] text-[rgba(255,255,255,0.7)] mt-1">{totalCategorias} categorías</p>
+              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px] lg:text-[clamp(1.5rem,1.9vw,1.75rem)]">{rangoEdades}</p>
+              <p className="font-sans text-[13px] lg:text-[14px] text-[rgba(255,255,255,0.7)] mt-1">{totalCategorias} categorías</p>
             </div>
 
             {/* Tarjeta 3: Horarios */}
-            <div className="stat-card stat-card-animate" style={{ animationDelay: '160ms', padding: '18px' }}>
+            <div className="stat-card stat-card-animate p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '160ms' }}>
               <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Clock size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
@@ -186,12 +190,12 @@ const HeroV4 = () => {
                 </span>
               </div>
               <div className="w-full h-px bg-[rgba(255,255,255,0.08)]" />
-              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px]">3 turnos</p>
-              <p className="font-sans text-[13px] text-[rgba(255,255,255,0.7)] mt-1">Lunes a sábado</p>
+              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px] lg:text-[clamp(1.5rem,1.9vw,1.75rem)]">3 turnos</p>
+              <p className="font-sans text-[13px] lg:text-[14px] text-[rgba(255,255,255,0.7)] mt-1">Lunes a sábado</p>
             </div>
 
             {/* Tarjeta 4: Sede - ocupa 2 columnas en móvil */}
-            <a href="#sede" className="stat-card stat-card-animate group col-span-2 sm:col-span-1 lg:col-span-1" style={{ animationDelay: '240ms', padding: '18px' }}>
+            <a href="#sede" className="stat-card stat-card-animate group col-span-2 sm:col-span-1 lg:col-span-1 p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '240ms' }}>
               <div className="flex items-center justify-between" style={{ marginBottom: '12px' }}>
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
@@ -204,8 +208,8 @@ const HeroV4 = () => {
                 <ArrowUpRight size={16} className="text-[#8FB0FF] transition-transform duration-250 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
               <div className="w-full h-px bg-[rgba(255,255,255,0.08)]" />
-              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px]">Campo La 10</p>
-              <p className="font-sans text-[13px] text-[rgba(255,255,255,0.7)] mt-1">SJM · Ver mapa</p>
+              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px] lg:text-[clamp(1.5rem,1.9vw,1.75rem)]">Campo La 10</p>
+              <p className="font-sans text-[13px] lg:text-[14px] text-[rgba(255,255,255,0.7)] mt-1">SJM · Ver mapa</p>
             </a>
           </div>
         </div>
