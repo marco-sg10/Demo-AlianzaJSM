@@ -43,7 +43,7 @@ const SedeV4 = () => {
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center flex-shrink-0">
                   <Clock size={18} className="text-[#BFD3FF]" strokeWidth={2} />
                 </div>
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   <span className="font-sans text-[13px] font-bold tracking-[0.14em] text-[#BFD3FF] uppercase block mb-3">
                     HORARIOS
                   </span>
@@ -53,16 +53,30 @@ const SedeV4 = () => {
                         <span className="font-sans text-[16px] font-bold text-white block mb-2">
                           {grupo.corto}
                         </span>
-                        <div className="grid grid-cols-3 gap-2">
+                        {/* Desktop: grid de chips */}
+                        <div className="grid grid-cols-3 gap-2 hidden lg:block">
                           {grupo.turnos.map((turno, idx) => (
                             <span key={idx} className="px-[10px] py-2 rounded-[12px] bg-[rgba(143,176,255,0.1)] border border-[rgba(143,176,255,0.28)] text-center">
-                              <span className="font-sans text-[10px] font-bold tracking-[0.12em] text-[#BFD3FF] uppercase block hidden lg:block">
+                              <span className="font-sans text-[10px] font-bold tracking-[0.12em] text-[#BFD3FF] uppercase block">
                                 {idx + 1}.er TURNO
                               </span>
                               <span className="font-sans text-[14px] font-semibold text-white block whitespace-nowrap">
                                 {turno.hora}
                               </span>
                             </span>
+                          ))}
+                        </div>
+                        {/* Mobile: filas */}
+                        <div className="space-y-2 lg:hidden">
+                          {grupo.turnos.map((turno, idx) => (
+                            <div key={idx} className="flex justify-between items-center px-4 py-2.5 rounded-[12px] bg-[rgba(143,176,255,0.1)] border border-[rgba(143,176,255,0.28)]">
+                              <span className="font-sans text-[12px] font-bold tracking-[0.12em] text-[#BFD3FF] uppercase">
+                                {idx + 1}.er TURNO
+                              </span>
+                              <span className="font-sans text-[14px] font-semibold text-white whitespace-nowrap">
+                                {turno.hora}
+                              </span>
+                            </div>
                           ))}
                         </div>
                       </div>
@@ -123,6 +137,7 @@ const SedeV4 = () => {
             style={{ 
               position: 'relative',
               minHeight: '0',
+              height: '320px',
               maxHeight: 'calc(100svh - 80px - 96px)',
               overflow: 'hidden',
               border: '1px solid transparent',

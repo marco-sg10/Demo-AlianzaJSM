@@ -54,14 +54,32 @@ const NavbarV4 = () => {
     setIsDrawerOpen(false)
   }
 
+  // Cerrar drawer con Esc
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsDrawerOpen(false)
+    }
+    if (isDrawerOpen) {
+      window.addEventListener('keydown', handleEsc)
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      window.removeEventListener('keydown', handleEsc)
+      document.body.style.overflow = ''
+    }
+  }, [isDrawerOpen])
+
   return (
     <>
       <header 
-        className={`nav fixed inset-x-0 top-0 z-[100] h-[80px] flex items-center transition-all duration-300 ${
+        className={`nav fixed inset-x-0 top-0 z-[100] flex items-center transition-all duration-300 ${
           isScrolled 
             ? 'bg-[rgba(7,12,36,0.92)] backdrop-blur-[12px] border-b border-[#26305A]' 
             : ''
         }`}
+        style={{ height: '80px' }}
       >
         <div className="mx-auto max-w-[1248px] px-6 w-full flex items-center justify-between gap-6">
           {/* Izquierda: escudo en cuadro blanco + texto */}
@@ -70,9 +88,10 @@ const NavbarV4 = () => {
             className="brand flex items-center gap-3 whitespace-nowrap"
             aria-label="Academia Oficial Alianza Lima SJM, inicio"
           >
-            <div className="w-[48px] h-[48px] bg-white rounded-[8px] flex items-center justify-center">
+            <div className="w-[48px] h-[48px] md:w-[48px] md:h-[48px] bg-white rounded-[8px] flex items-center justify-center" style={{ width: '40px', height: '40px' }}>
               <svg 
                 className="w-8 h-[36px]" 
+                style={{ width: '32px', height: '30px' }}
                 viewBox="0 0 38 44" 
                 aria-hidden="true"
                 fill="none"
@@ -87,10 +106,10 @@ const NavbarV4 = () => {
               </svg>
             </div>
             <span className="grid leading-none">
-              <small className="font-sans text-[13px] font-semibold tracking-[0.14em] uppercase text-[#BFD3FF]">
+              <small className="font-sans text-[13px] font-semibold tracking-[0.14em] uppercase text-[#BFD3FF] hidden sm:block">
                 ACADEMIA OFICIAL
               </small>
-              <b className="font-display text-[24px] font-bold leading-none mt-1 text-white">
+              <b className="font-display text-[24px] font-bold leading-none mt-1 text-white" style={{ fontSize: '18px' }}>
                 Alianza Lima SJM
               </b>
             </span>
@@ -114,7 +133,16 @@ const NavbarV4 = () => {
           {/* Derecha: botón CTA */}
           <a 
             href="#matricula" 
-            className="font-sans h-[44px] px-5 text-[16px] font-semibold rounded-[12px] bg-[#8FB0FF] text-navy-950 inline-flex items-center justify-center gap-2.5 border-1.5px border-transparent cursor-pointer hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px]"
+            className="font-sans h-[44px] px-5 text-[16px] font-semibold rounded-[12px] bg-[#8FB0FF] text-navy-950 inline-flex items-center justify-center gap-2.5 border-1.5px border-transparent cursor-pointer hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] md:hidden"
+            style={{ height: '40px', padding: '0 14px', fontSize: '14px', whiteSpace: 'nowrap' }}
+          >
+            <span className="hidden sm:inline">Inscríbete aquí</span>
+            <span className="sm:hidden">Inscríbete</span>
+          </a>
+
+          <a 
+            href="#matricula" 
+            className="font-sans h-[44px] px-5 text-[16px] font-semibold rounded-[12px] bg-[#8FB0FF] text-navy-950 inline-flex items-center justify-center gap-2.5 border-1.5px border-transparent cursor-pointer hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] hidden md:block"
           >
             Inscríbete aquí
           </a>
@@ -124,41 +152,52 @@ const NavbarV4 = () => {
             className="burger md:hidden w-[44px] h-[44px] rounded-[10px] bg-[rgba(255,255,255,0.08)] border border-border cursor-pointer flex items-center justify-center"
             onClick={() => setIsDrawerOpen(true)}
             aria-label="Abrir menú"
+            aria-expanded={isDrawerOpen}
           >
             <Menu size={22} className="stroke-current" strokeWidth={1.8} />
           </button>
         </div>
       </header>
 
-      {/* Mobile drawer */}
+      {/* Mobile drawer - fullscreen */}
       <nav 
-        className={`drawer fixed inset-y-[76px] left-0 right-0 z-75 bg-navy-950 px-8 py-[26px] gap-1 ${
-          isDrawerOpen ? 'grid' : 'hidden'
+        className={`fixed inset-0 z-[200] bg-[#070C24] transition-opacity duration-200 ${
+          isDrawerOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
         aria-label="Menú móvil"
       >
-        {menuItems.map((item) => (
-          <a
-            key={item.href}
-            href={item.href}
-            onClick={handleMenuClick}
-            className="font-display text-[2.3rem] py-2 border-b border-border uppercase"
+        <div className="flex flex-col h-full px-6 py-20">
+          <button
+            className="absolute top-6 right-6 w-[44px] h-[44px] rounded-[10px] bg-[rgba(255,255,255,0.08)] border border-border cursor-pointer flex items-center justify-center"
+            onClick={() => setIsDrawerOpen(false)}
+            aria-label="Cerrar menú"
           >
-            {item.label}
-          </a>
-        ))}
-      </nav>
+            <X size={22} className="stroke-current" strokeWidth={1.8} />
+          </button>
+          
+          <div className="flex-1 flex flex-col justify-center gap-2">
+            {menuItems.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={handleMenuClick}
+                className="font-display text-[24px] font-bold text-white py-4 hover:text-[#8FB0FF] transition-colors"
+                style={{ height: '56px', display: 'flex', alignItems: 'center' }}
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
 
-      {/* Close button for drawer (mobile) */}
-      {isDrawerOpen && (
-        <button
-          className="fixed top-[88px] right-8 z-80 w-[46px] h-[46px] rounded-[10px] bg-[rgba(255,255,255,0.08)] border border-border cursor-pointer flex items-center justify-center"
-          onClick={() => setIsDrawerOpen(false)}
-          aria-label="Cerrar menú"
-        >
-          <X size={22} className="stroke-current" strokeWidth={1.8} />
-        </button>
-      )}
+          <a
+            href="#matricula"
+            onClick={handleMenuClick}
+            className="font-sans h-[56px] px-6 text-[16px] font-semibold rounded-[12px] bg-[#8FB0FF] text-navy-950 inline-flex items-center justify-center gap-2.5 hover:bg-[#A9C4FF] transition-colors"
+          >
+            Inscríbete aquí
+          </a>
+        </div>
+      </nav>
     </>
   )
 }

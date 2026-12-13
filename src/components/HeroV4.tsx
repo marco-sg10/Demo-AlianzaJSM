@@ -29,7 +29,7 @@ const HeroV4 = () => {
       <section 
         id="inicio" 
         className="scene hero in bg-navy-900 flex flex-col relative"
-        style={{ height: 'calc(100svh - var(--strip-h))', minHeight: '680px' }}
+        style={{ height: 'auto', minHeight: 'calc(100svh - var(--strip-h))' }}
         data-label="Inicio"
         aria-label="Inicio"
       >
@@ -41,15 +41,23 @@ const HeroV4 = () => {
           className="w-full h-full object-cover"
           style={{
             filter: 'var(--photo-grade)',
+            opacity: 0.5,
             animation: 'zoom 20s ease-in-out infinite alternate',
             transformOrigin: 'center center'
           }}
           loading="eager"
           fetchPriority="high"
         />
-        {/* Degradado horizontal: azul sólido a la izquierda, transparente a la derecha */}
+        {/* Degradado vertical para móvil */}
         <div 
-          className="absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none lg:hidden"
+          style={{
+            background: 'linear-gradient(180deg, rgba(7,12,36,0.88) 0%, rgba(7,12,36,0.82) 50%, #070C24 100%)'
+          }}
+        />
+        {/* Degradado horizontal para desktop */}
+        <div 
+          className="absolute inset-0 pointer-events-none hidden lg:block"
           style={{
             background: 'linear-gradient(to right, #070C24 0%, #070C24 36%, rgba(7,12,36,0.78) 52%, rgba(7,12,36,0.25) 100%)'
           }}
@@ -65,30 +73,30 @@ const HeroV4 = () => {
       </div>
 
       {/* Contenedor principal - mismo que el header */}
-      <div className="mx-auto w-full max-w-[1248px] px-6 flex-1 flex flex-col pt-16">
+      <div className="mx-auto w-full max-w-[1248px] px-6 flex-1 flex flex-col lg:pt-16" style={{ paddingTop: 'calc(64px + 24px)' }}>
         {/* Bloque de texto - centrado con margin-block:auto */}
-        <div className="flex flex-col items-start gap-6" style={{ marginBlock: 'auto' }}>
+        <div className="flex flex-col items-start gap-4" style={{ marginBlock: 'auto' }}>
           {/* 1) Chip pill */}
-          <div className="flex items-center">
+          <div className="flex items-center" style={{ marginTop: 'clamp(24px, 5svh, 48px)' }}>
             <a 
               href="#matricula" 
               className="inline-flex items-center gap-2 h-[36px] px-4 border border-[#3A4B86] rounded-[99px] bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] transition-colors"
             >
               <span className="w-2 h-2 rounded-full bg-[#8FB0FF]" />
-              <span className="font-sans text-[13px] font-bold tracking-[0.14em] text-white uppercase leading-none">
+              <span className="font-sans text-[13px] font-bold tracking-[0.14em] text-white uppercase leading-none whitespace-nowrap lg:tracking-[0.14em]">
                 MATRÍCULA VERANO 2027 ABIERTA
               </span>
             </a>
           </div>
 
           {/* 2) Título en 2 líneas */}
-          <h1 className="font-display text-[clamp(3.5rem,7.5vw,6.5rem)] font-extrabold leading-[0.92] tracking-[0.005em] text-white uppercase">
+          <h1 className="font-display font-extrabold leading-[0.92] tracking-[0.005em] text-white uppercase" style={{ fontSize: 'clamp(3rem, 15vw, 4rem)' }}>
             <span className="block whitespace-nowrap">ALIANZA LIMA</span>
             <span className="block text-[#8FB0FF] whitespace-nowrap">SJM</span>
           </h1>
 
           {/* 3) Texto descriptivo */}
-          <p className="font-sans text-[18px] font-normal leading-[1.6] text-[rgba(255,255,255,0.8)] max-w-[52ch]">
+          <p className="font-sans text-[16px] lg:text-[17px] font-normal leading-[1.55] text-[rgba(255,255,255,0.8)] max-w-[640px]">
             Academia oficial de fútbol formativo en San Juan de Miraflores. Entrenamos a niños y jóvenes de {rangoEdades} en {totalCategorias} categorías, de lunes a sábado, en el Campo La 10.
           </p>
 
@@ -98,10 +106,10 @@ const HeroV4 = () => {
           </p>
 
           {/* 5) Fila de 2 botones */}
-          <div className="flex gap-3 flex-wrap">
+          <div className="flex gap-3 flex-wrap lg:flex-row flex-col w-full lg:w-auto">
             <a 
               href="#matricula" 
-              className="inline-flex items-center justify-center gap-[10px] h-[56px] px-[28px] rounded-[12px] whitespace-nowrap bg-[#8FB0FF] text-[#070C24] font-semibold hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px]"
+              className="inline-flex items-center justify-center gap-[10px] h-[52px] lg:h-[56px] px-[28px] rounded-[12px] whitespace-nowrap bg-[#8FB0FF] text-[#070C24] font-semibold hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] w-full lg:w-auto"
               onClick={handleCTAClick}
             >
               Inscríbete aquí
@@ -111,7 +119,7 @@ const HeroV4 = () => {
               href={whatsappLink}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center justify-center gap-[10px] h-[56px] px-[28px] rounded-[12px] whitespace-nowrap bg-transparent text-white font-semibold border-[1.5px] border-[rgba(255,255,255,0.55)] hover:bg-[rgba(255,255,255,0.1)] transition-colors duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px]"
+              className="inline-flex items-center justify-center gap-[10px] h-[52px] lg:h-[56px] px-[28px] rounded-[12px] whitespace-nowrap bg-transparent text-white font-semibold border-[1.5px] border-[rgba(255,255,255,0.55)] hover:bg-[rgba(255,255,255,0.1)] transition-colors duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] w-full lg:w-auto"
             >
               Agenda una clase de prueba
             </a>
@@ -119,11 +127,11 @@ const HeroV4 = () => {
         </div>
 
         {/* 6) Fila de 4 tarjetas - abajo con padding-bottom */}
-        <div className="mt-2 pb-12">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-4 lg:gap-5 items-stretch">
-            {/* Tarjeta 1: Buscador por año */}
-            <div className="stat-card stat-card-animate" style={{ animationDelay: '0ms' }}>
-              <div className="flex items-center gap-3">
+        <div className="pb-12" style={{ marginTop: 'clamp(40px, 6svh, 64px)' }}>
+          <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-3 lg:gap-5 items-stretch">
+            {/* Tarjeta 1: Buscador por año - ocupa 2 columnas en móvil */}
+            <div className="stat-card stat-card-animate col-span-2 sm:col-span-1 lg:col-span-1" style={{ animationDelay: '0ms', padding: '18px' }}>
+              <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Calendar size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
                 </div>
@@ -149,12 +157,12 @@ const HeroV4 = () => {
                   Buscar
                 </button>
               </form>
-              <p className="font-sans text-[14px] text-[rgba(255,255,255,0.7)]">Escribe el año de nacimiento</p>
+              <p className="font-sans text-[13px] text-[rgba(255,255,255,0.7)] hidden lg:block">Escribe el año de nacimiento</p>
             </div>
 
             {/* Tarjeta 2: Edades */}
-            <div className="stat-card stat-card-animate" style={{ animationDelay: '80ms' }}>
-              <div className="flex items-center gap-3">
+            <div className="stat-card stat-card-animate" style={{ animationDelay: '80ms', padding: '18px' }}>
+              <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Users size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
                 </div>
@@ -163,13 +171,13 @@ const HeroV4 = () => {
                 </span>
               </div>
               <div className="w-full h-px bg-[rgba(255,255,255,0.08)]" />
-              <p className="font-display text-[clamp(1.5rem,2vw,1.875rem)] font-bold leading-[1.1] whitespace-nowrap text-white">{rangoEdades}</p>
-              <p className="font-sans text-[14px] text-[rgba(255,255,255,0.7)] mt-1">{totalCategorias} categorías</p>
+              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px]">{rangoEdades}</p>
+              <p className="font-sans text-[13px] text-[rgba(255,255,255,0.7)] mt-1">{totalCategorias} categorías</p>
             </div>
 
             {/* Tarjeta 3: Horarios */}
-            <div className="stat-card stat-card-animate" style={{ animationDelay: '160ms' }}>
-              <div className="flex items-center gap-3">
+            <div className="stat-card stat-card-animate" style={{ animationDelay: '160ms', padding: '18px' }}>
+              <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Clock size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
                 </div>
@@ -178,13 +186,13 @@ const HeroV4 = () => {
                 </span>
               </div>
               <div className="w-full h-px bg-[rgba(255,255,255,0.08)]" />
-              <p className="font-display text-[clamp(1.5rem,2vw,1.875rem)] font-bold leading-[1.1] whitespace-nowrap text-white">3 turnos</p>
-              <p className="font-sans text-[14px] text-[rgba(255,255,255,0.7)] mt-1">Lunes a sábado</p>
+              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px]">3 turnos</p>
+              <p className="font-sans text-[13px] text-[rgba(255,255,255,0.7)] mt-1">Lunes a sábado</p>
             </div>
 
-            {/* Tarjeta 4: Sede */}
-            <a href="#sede" className="stat-card stat-card-animate group" style={{ animationDelay: '240ms' }}>
-              <div className="flex items-center justify-between">
+            {/* Tarjeta 4: Sede - ocupa 2 columnas en móvil */}
+            <a href="#sede" className="stat-card stat-card-animate group col-span-2 sm:col-span-1 lg:col-span-1" style={{ animationDelay: '240ms', padding: '18px' }}>
+              <div className="flex items-center justify-between" style={{ marginBottom: '12px' }}>
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                     <MapPin size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
@@ -196,8 +204,8 @@ const HeroV4 = () => {
                 <ArrowUpRight size={16} className="text-[#8FB0FF] transition-transform duration-250 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </div>
               <div className="w-full h-px bg-[rgba(255,255,255,0.08)]" />
-              <p className="font-display text-[clamp(1.5rem,2vw,1.875rem)] font-bold leading-[1.1] whitespace-nowrap text-white">Campo La 10</p>
-              <p className="font-sans text-[14px] text-[rgba(255,255,255,0.7)] mt-1">SJM · Ver mapa</p>
+              <p className="font-display font-bold leading-[1.1] whitespace-nowrap text-white text-[22px]">Campo La 10</p>
+              <p className="font-sans text-[13px] text-[rgba(255,255,255,0.7)] mt-1">SJM · Ver mapa</p>
             </a>
           </div>
         </div>
@@ -207,7 +215,7 @@ const HeroV4 = () => {
     {/* Franja blanca animada - fuera del hero, mismo bloque de scroll */}
     <div 
       className="w-full bg-white border-t-[3px] border-[#1E4FD8] flex items-center overflow-hidden flex-shrink-0"
-      style={{ height: 'var(--strip-h)' }}
+      style={{ height: 'var(--strip-h)', marginTop: '32px' }}
     >
       <div className="flex gap-8 items-center whitespace-nowrap animate-[ticker-marquee_45s_linear_infinite]">
         <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">MATRÍCULA VERANO 2027 · S/ 380</span>
