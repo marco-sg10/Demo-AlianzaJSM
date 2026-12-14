@@ -119,7 +119,9 @@ body {
   color: var(--blanco);
   background-color: var(--azul-marino);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  box-sizing: border-box;
   font-synthesis: none;
 }
 
@@ -281,6 +283,12 @@ p {
   overflow: hidden;
   isolation: isolate;
   min-height: 100svh;
+}
+
+/* Excepción: FAQ no tiene min-height de pantalla */
+#faq-footer.scene {
+  min-height: 0 !important;
+  height: auto !important;
 }
 
 @media (min-width: 1024px) {
@@ -603,6 +611,111 @@ html:not(.js) .reveal {
 @media (max-width: 767px) {
   #inicio {
     min-height: 100svh !important;
+  }
+}
+
+/* Hero tarjetas - celular (hasta 639px) */
+@media (max-width: 639px) {
+  #inicio .grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+    align-items: start !important;
+  }
+  
+  #inicio .stat-card {
+    min-width: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 20px !important;
+  }
+  
+  #inicio .stat-card p,
+  #inicio .stat-card span {
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    writing-mode: horizontal-tb !important;
+    white-space: normal !important;
+  }
+  
+  /* Buscador por año ocupa 1 columna en móvil */
+  #inicio .stat-card.col-span-2 {
+    grid-column: span 1 !important;
+  }
+  
+  /* Ritmo vertical móvil */
+  #inicio .pb-12 {
+    margin-top: 32px !important;
+    padding-bottom: 40px !important;
+  }
+}
+
+/* Hero tarjetas - tablet (640px a 1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #inicio .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+  
+  /* Buscador ocupa 2 columnas */
+  #inicio .stat-card:nth-child(1) {
+    grid-column: 1 / -1 !important;
+  }
+  
+  #inicio .stat-card {
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 20px !important;
+  }
+  
+  #inicio .stat-card p,
+  #inicio .stat-card span {
+    word-break: normal !important;
+    overflow-wrap: break-word !important;
+    writing-mode: horizontal-tb !important;
+    white-space: normal !important;
+  }
+}
+
+/* FAQ padding móvil */
+@media (max-width: 767px) {
+  #faq-footer .SectionContainer {
+   padding-top: 64px !important;
+    padding-bottom: 64px !important;
+  }
+}
+
+/* Excepción: FAQ no tiene padding de .scene genérico */
+@media (max-width: 1023px), (max-height: 699px) {
+  #faq-footer.scene {
+    padding-block: 64px !important;
+  }
+}
+
+/* Footer responsive - tablet (640-1023px) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  footer .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Footer responsive - celular (<640px) */
+@media (max-width: 639px) {
+  footer .grid {
+    grid-template-columns: 1fr !important;
+  }
+  
+  footer a,
+  footer button {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  
+  footer ul li {
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
   }
 }
 

@@ -9,7 +9,7 @@ const FooterV4 = () => {
   return (
     <footer
       className="flex flex-col"
-      style={{ flex: '0 0 auto', background: '#050A1E', borderTop: '1px solid rgba(143,176,255,0.14)', position: 'relative', zIndex: 1 }}
+      style={{ flex: '0 0 auto', background: '#050A1E', borderTop: '1px solid rgba(255,255,255,0.12)', position: 'relative', zIndex: 1 }}
     >
       {/* Línea de luz */}
       <div
@@ -20,13 +20,13 @@ const FooterV4 = () => {
         }}
       />
       
-      <div className="mx-auto max-w-[1248px] px-6 pt-8">
-        <div className="grid lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-10 lg:gap-10 items-start">
+      <div className="mx-auto max-w-[1248px] px-6" style={{ paddingTop: '72px', paddingBottom: '48px' }}>
+        <div className="grid lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-12 lg:gap-12 items-start" style={{ gap: '48px' }}>
           {/* Marca */}
           <div>
             <a href="#inicio" className="brand flex items-center gap-3 mb-3.5">
               <svg 
-                className="w-9 h-[42px]" 
+                className="w-[56px] h-[56px]" 
                 viewBox="0 0 38 44" 
                 aria-hidden="true"
                 fill="none"
@@ -40,15 +40,15 @@ const FooterV4 = () => {
                 </g>
               </svg>
               <span className="grid leading-none">
-                <small className="font-condensed font-semibold tracking-[0.2em] text-[11px] uppercase text-[#8FB0FF]">
-                  Academia oficial
+                <small className="font-condensed font-semibold tracking-[0.16em] text-[12px] uppercase text-[#8FA8FF]">
+                  ACADEMIA OFICIAL
                 </small>
-                <b className="font-display font-bold text-[24px] tracking-[0.02em] mt-1">
+                <b className="font-display font-bold text-[28px] tracking-[0.02em] mt-1" style={{ color: '#FFFFFF', fontWeight: '700' }}>
                   Alianza Lima SJM
                 </b>
               </span>
             </a>
-            <p className="text-[rgba(255,255,255,0.75)] text-[14px] leading-[1.55] mb-4">
+            <p className="text-[#C9D2E8] text-[16px] leading-[1.6] mb-4" style={{ maxWidth: '360px' }}>
               Academia de fútbol formativo en San Juan de Miraflores, con la metodología del club.
             </p>
             {/* Redes solo si existen y no son TODO-CLIENTE */}
@@ -110,10 +110,10 @@ const FooterV4 = () => {
           
           {/* Sede */}
           <div>
-            <h5 className="font-condensed font-bold tracking-[0.14em] text-[12px] uppercase text-[#8FB0FF] mb-3">
-              Sede
+            <h5 className="font-condensed font-bold tracking-[0.14em] text-[13px] uppercase text-[#8FA8FF] mb-3" style={{ fontWeight: '700' }}>
+              SEDE
             </h5>
-            <ul className="list-none space-y-1.5 text-[rgba(255,255,255,0.78)] text-[14px] leading-[1.9]">
+            <ul className="list-none space-y-3 text-[#E6EAF5] text-[16px] leading-[1.5]">
               <li>Campo La 10</li>
               <li>Vargas Machuca 211</li>
               <li>Al lado del Instituto Gilda</li>
@@ -123,15 +123,16 @@ const FooterV4 = () => {
           
           {/* Informes */}
           <div>
-            <h5 className="font-condensed font-bold tracking-[0.14em] text-[12px] uppercase text-[#8FB0FF] mb-3">
-              Informes
+            <h5 className="font-condensed font-bold tracking-[0.14em] text-[13px] uppercase text-[#8FA8FF] mb-3" style={{ fontWeight: '700' }}>
+              INFORMES
             </h5>
-            <ul className="list-none space-y-1.5 text-[rgba(255,255,255,0.78)] text-[14px]">
+            <ul className="list-none space-y-3 text-[#E6EAF5] text-[16px] leading-[1.5]">
               {telefonos.map((tel, index) => (
                 <li key={index}>
                   <a 
                     href={`tel:+51${tel.mostrar.replace(/\s/g, '')}`}
-                    className="hover:text-white transition-colors"
+                    className="hover:text-[#8FA8FF] transition-colors underline decoration-[1px] underline-offset-4"
+                    style={{ transitionDuration: '150ms' }}
                   >
                     {tel.mostrar}
                   </a>
@@ -143,15 +144,15 @@ const FooterV4 = () => {
           
           {/* Enlaces */}
           <div>
-            <h5 className="font-condensed font-bold tracking-[0.14em] text-[12px] uppercase text-[#8FB0FF] mb-3">
-              Enlaces
+            <h5 className="font-condensed font-bold tracking-[0.14em] text-[13px] uppercase text-[#8FA8FF] mb-3" style={{ fontWeight: '700' }}>
+              ENLACES
             </h5>
-            <ul className="list-none space-y-1.5">
-              <li><a href="#categorias" className="text-[rgba(255,255,255,0.78)] hover:text-white transition-colors text-[14px]">Programas</a></li>
-              <li><a href="#matricula" className="text-[rgba(255,255,255,0.78)] hover:text-white transition-colors text-[14px]">Matrícula 2027</a></li>
-              <li><a href="#sede" className="text-[rgba(255,255,255,0.78)] hover:text-white transition-colors text-[14px]">Sede</a></li>
-              <li><a href="#contacto" className="text-[rgba(255,255,255,0.78)] hover:text-white transition-colors text-[14px]">Contacto</a></li>
-              <li><a href="#faq-footer" className="text-[rgba(255,255,255,0.78)] hover:text-white transition-colors text-[14px]">Preguntas frecuentes</a></li>
+            <ul className="list-none space-y-3">
+              <li><a href="#categorias" className="text-[#E6EAF5] hover:text-[#8FA8FF] transition-colors underline decoration-[1px] underline-offset-4 text-[16px] leading-[1.5]" style={{ transitionDuration: '150ms' }}>Programas</a></li>
+              <li><a href="#matricula" className="text-[#E6EAF5] hover:text-[#8FA8FF] transition-colors underline decoration-[1px] underline-offset-4 text-[16px] leading-[1.5]" style={{ transitionDuration: '150ms' }}>Matrícula 2027</a></li>
+              <li><a href="#sede" className="text-[#E6EAF5] hover:text-[#8FA8FF] transition-colors underline decoration-[1px] underline-offset-4 text-[16px] leading-[1.5]" style={{ transitionDuration: '150ms' }}>Sede</a></li>
+              <li><a href="#contacto" className="text-[#E6EAF5] hover:text-[#8FA8FF] transition-colors underline decoration-[1px] underline-offset-4 text-[16px] leading-[1.5]" style={{ transitionDuration: '150ms' }}>Contacto</a></li>
+              <li><a href="#faq-footer" className="text-[#E6EAF5] hover:text-[#8FA8FF] transition-colors underline decoration-[1px] underline-offset-4 text-[16px] leading-[1.5]" style={{ transitionDuration: '150ms' }}>Preguntas frecuentes</a></li>
             </ul>
           </div>
         </div>
@@ -159,14 +160,14 @@ const FooterV4 = () => {
         {/* Barra inferior */}
         <div 
           className="flex justify-between items-center mt-6 pt-6"
-          style={{ height: '56px', borderTop: '1px solid rgba(255,255,255,0.08)' }}
+          style={{ borderTop: '1px solid rgba(255,255,255,0.12)' }}
         >
-          <span className="text-[13px] text-[rgba(255,255,255,0.55)]">
+          <span className="text-[14px] text-[#B4BDD0]">
             © 2027 Alianza Lima SJM
           </span>
           <button
             onClick={scrollToTop}
-            className="h-9 px-4 rounded-full font-semibold text-white border border-[rgba(143,176,255,0.3)] hover:bg-[rgba(143,176,255,0.15)] transition-colors text-[13px] flex items-center gap-2"
+            className="h-[44px] px-4 rounded-full font-semibold text-white border border-[rgba(143,176,255,0.3)] hover:bg-[rgba(143,176,255,0.15)] transition-colors text-[14px] flex items-center gap-2"
           >
             Volver arriba
             <ArrowUp size={14} strokeWidth={2} />

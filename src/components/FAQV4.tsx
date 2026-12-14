@@ -67,15 +67,21 @@ const FAQV4 = () => {
   return (
     <div
       className="flex flex-col"
-      style={{ flex: '1 1 auto', minHeight: 0, background: '#0A1230', position: 'relative', zIndex: 0, overflow: 'hidden' }}
+      style={{ 
+        flex: '1 1 auto', 
+        background: '#0A1230', 
+        position: 'relative', 
+        zIndex: 0,
+        scrollSnapAlign: 'none'
+      }}
     >
-      <SectionContainer className="py-10 pb-8 lg:py-10 lg:pb-8" style={{ height: '100%', display: 'flex', alignItems: 'center' }}>
+      <SectionContainer className="py-10 pb-8 lg:py-10 lg:pb-8" style={{ paddingTop: '96px', paddingBottom: '96px', display: 'flex', alignItems: 'flex-start' }}>
         <div 
           className="grid lg:grid-cols-[0.8fr_1.2fr] gap-14 lg:gap-14 items-start"
           style={{ width: '100%' }}
         >
           {/* Columna izquierda - compacta */}
-          <div className="flex flex-col gap-6 faq-left-animate lg:flex hidden reveal" style={{ animationDelay: '0ms', alignSelf: 'center' }}>
+          <div className="flex flex-col gap-6 faq-left-animate lg:flex hidden reveal" style={{ animationDelay: '0ms', position: 'sticky', top: '120px' }}>
             {/* Cabecera */}
             <div className="reveal">
               <Eyebrow>
@@ -128,7 +134,7 @@ const FAQV4 = () => {
           </div>
 
           {/* Columna derecha - Acordeón compacto */}
-          <div className="flex flex-col gap-2 lg:col-span-1 col-span-2">
+          <div className="flex flex-col gap-3 lg:col-span-1 col-span-2" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {/* Cabecera móvil */}
             <div className="lg:hidden mb-4 faq-left-animate">
               <Eyebrow>

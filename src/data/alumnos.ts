@@ -41,8 +41,10 @@ export const alumnosDemo: Alumno[] = [
   { id: 16, nombres: 'Benjamín', apellidos: 'Loayza Campos', categoriaId: '2020-2021', documento: '85881276', apoderado: 'Teresa Campos', celular: '959 663 401', inicio: '2026-10-05', vence: '2026-12-16', estado: 'activo', pagos: [{ id: 1, monto: 150, fecha: '2026-10-05', hora: '09:15', descripcion: 'Matrícula' }] },
 ]
 
-export const nombreCategoria = (id: string) =>
-  categorias.find((cat) => cat.id === id)?.nombre ?? id
+export const nombreCategoria = (id: string) => {
+  const cat = categorias.find((cat) => cat.id === id)
+  return cat?.nombre ?? cat?.id ?? id
+}
 
 export type EstadoMatricula = 'vigente' | 'por-vencer' | 'vencida'
 

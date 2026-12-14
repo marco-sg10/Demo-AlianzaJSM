@@ -165,7 +165,7 @@ const HeroV4 = () => {
                 </span>
               </div>
               <div className="w-full h-px bg-[rgba(255,255,255,0.08)]" />
-              <form onSubmit={handleBuscar} className="flex gap-2 w-full min-w-0">
+              <form onSubmit={handleBuscar} className="flex gap-2 w-full min-w-0 flex-col sm:flex-row">
                 <input 
                   type="text"
                   inputMode="numeric"
@@ -173,11 +173,11 @@ const HeroV4 = () => {
                   placeholder="Año"
                   value={anioNacimiento}
                   onChange={(e) => setAnioNacimiento(e.target.value)}
-                  className="flex-1 min-w-0 w-full h-[44px] rounded-[12px] bg-[rgba(255,255,255,0.06)] px-3 text-[1rem] font-semibold placeholder:text-[rgba(255,255,255,0.5)] border border-[rgba(255,255,255,0.14)] focus:border-[#8FB0FF] focus:outline-none focus:ring-[3px] focus:ring-[rgba(143,176,255,0.2)]"
+                  className="flex-1 min-w-0 w-full h-[48px] sm:h-[44px] rounded-[12px] bg-[rgba(255,255,255,0.06)] px-3 text-[1rem] font-semibold placeholder:text-[rgba(255,255,255,0.5)] border border-[rgba(255,255,255,0.14)] focus:border-[#8FB0FF] focus:outline-none focus:ring-[3px] focus:ring-[rgba(143,176,255,0.2)]"
                 />
                 <button 
                   type="submit"
-                  className="shrink-0 h-[44px] px-4 rounded-[12px] bg-[#8FB0FF] text-navy-950 font-semibold whitespace-nowrap"
+                  className="shrink-0 h-[48px] sm:h-[44px] px-4 rounded-[12px] bg-[#8FB0FF] text-navy-950 font-semibold whitespace-nowrap"
                 >
                   Buscar
                 </button>

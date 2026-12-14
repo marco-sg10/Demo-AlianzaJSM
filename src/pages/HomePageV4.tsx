@@ -40,10 +40,10 @@ const HomePageV4 = () => {
         <MatriculaV4 />
         <SedeV4 />
         <ContactoV4 />
-        <section id="faq-footer" className="scene no-snap flex flex-col" style={{ height: 'calc(100svh - 80px)', minHeight: '640px' }}>
+        <section id="faq-footer" className="scene no-snap flex flex-col" style={{ height: 'auto' }}>
           <FAQV4 />
-          <FooterV4 />
         </section>
+        <FooterV4 />
       </main>
       <SceneNav scenes={scenes} />
     </BuscadorProvider>
