@@ -14,8 +14,6 @@ export const useScrollReveal = () => {
       return
     }
 
-    const revealElements = document.querySelectorAll('.reveal:not(.is-visible)')
-    
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -45,20 +43,43 @@ export const useScrollReveal = () => {
       }
     )
 
-    // Marcar elementos ya visibles al cargar (recarga a mitad de página)
-    revealElements.forEach((element) => {
-      const rect = element.getBoundingClientRect()
-      if (rect.top < window.innerHeight) {
-        element.classList.add('is-visible')
-      } else {
-        observer.observe(element)
-      }
+    observerRef.current = observer
+
+    // Función para observar todos los elementos .reveal
+    const observeRevealElements = () => {
+      const revealElements = document.querySelectorAll('.reveal:not(.is-visible)')
+      revealElements.forEach((element) => {
+        const rect = element.getBoundingClientRect()
+        if (rect.top < window.innerHeight) {
+          element.classList.add('is-visible')
+        } else {
+          observer.observe(element)
+        }
+      })
+    }
+
+    // Observar inicialmente
+    observeRevealElements()
+
+    // Usar MutationObserver para detectar elementos agregados dinámicamente
+    const mutationObserver = new MutationObserver(() => {
+      observeRevealElements()
     })
 
-    observerRef.current = observer
+    mutationObserver.observe(document.body, {
+      childList: true,
+      subtree: true
+    })
+
+    // También observar después de un pequeño delay para asegurar que React haya renderizado
+    const timeoutId = setTimeout(() => {
+      observeRevealElements()
+    }, 100)
 
     return () => {
       observer.disconnect()
+      mutationObserver.disconnect()
+      clearTimeout(timeoutId)
     }
   }, [])
 

@@ -29,7 +29,7 @@ const HeroV4 = () => {
       <section 
         id="inicio" 
         className="scene hero in bg-navy-900 flex flex-col relative"
-        style={{ height: 'auto', minHeight: 'calc(100svh - var(--strip-h))' }}
+        style={{ height: 'auto', minHeight: '100svh' }}
         data-label="Inicio"
         aria-label="Inicio"
       >
@@ -48,11 +48,11 @@ const HeroV4 = () => {
           loading="eager"
           fetchPriority="high"
         />
-        {/* Degradado vertical para móvil */}
+        {/* Overlay uniforme para móvil */}
         <div 
           className="absolute inset-0 pointer-events-none lg:hidden"
           style={{
-            background: 'linear-gradient(180deg, rgba(7,12,36,0.88) 0%, rgba(7,12,36,0.82) 50%, #070C24 100%)'
+            background: 'rgba(8,16,36,.62)'
           }}
         />
         {/* Degradado horizontal para desktop */}
@@ -73,11 +73,11 @@ const HeroV4 = () => {
       </div>
 
       {/* Contenedor principal - mismo que el header */}
-      <div className="mx-auto w-full max-w-[1248px] px-6 flex-1 flex flex-col lg:pt-16" style={{ paddingTop: 'calc(64px + 24px)' }}>
+      <div className="mx-auto w-full max-w-[1248px] px-5 flex-1 flex flex-col lg:pt-16 lg:px-6" style={{ paddingTop: 'calc(64px + 24px)', paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))' }}>
         {/* Bloque de texto - centrado con margin-block:auto */}
-        <div className="flex flex-col items-start gap-4" style={{ marginBlock: 'auto' }}>
+        <div className="flex flex-col items-start gap-4 lg:gap-6" style={{ marginBlock: 'auto' }}>
           {/* 1) Chip pill */}
-          <div className="flex items-center" style={{ marginTop: 'clamp(24px, 5svh, 48px)' }}>
+          <div className="flex items-center" style={{ marginTop: '24px' }}>
             <a 
               href="#matricula" 
               className="inline-flex items-center gap-2 h-[36px] px-4 border border-[#3A4B86] rounded-[99px] bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] transition-colors"
@@ -94,26 +94,33 @@ const HeroV4 = () => {
             <span className="block whitespace-nowrap">ALIANZA LIMA</span>
             <span className="block text-[#8FB0FF] whitespace-nowrap">SJM</span>
           </h1>
-          <h1 className="font-display font-extrabold leading-[0.92] tracking-[0.005em] text-white uppercase lg:hidden" style={{ fontSize: 'clamp(3rem, 15vw, 4rem)' }}>
+          <h1 className="font-display font-extrabold leading-[0.92] tracking-[0.005em] text-white uppercase lg:hidden" style={{ fontSize: 'clamp(3rem, 15vw, 4rem)', textShadow: '0 1px 12px rgba(0,0,0,.4)' }}>
             <span className="block whitespace-nowrap">ALIANZA LIMA</span>
             <span className="block text-[#8FB0FF] whitespace-nowrap">SJM</span>
           </h1>
 
           {/* 3) Texto descriptivo */}
-          <p className="font-sans text-[16px] lg:text-[17px] font-normal leading-[1.55] text-[rgba(255,255,255,0.8)] max-w-[640px]">
+          <p className="font-sans text-[16px] lg:text-[17px] font-normal leading-[1.6] text-white max-w-[640px]" style={{ textShadow: '0 1px 12px rgba(0,0,0,.4)' }}>
             Academia oficial de fútbol formativo en San Juan de Miraflores. Entrenamos a niños y jóvenes de {rangoEdades} en {totalCategorias} categorías, de lunes a sábado, en el Campo La 10.
           </p>
 
           {/* 4) Eslogan */}
-          <p className="font-sans text-[20px] font-semibold leading-[1.3] text-[#BFD3FF]">
+          <p className="font-sans text-[20px] font-semibold leading-[1.3] text-white" style={{ textShadow: '0 1px 12px rgba(0,0,0,.4)' }}>
             Se juega con el corazón. Se crece con el club.
           </p>
 
-          {/* 5) Botón principal único */}
-          <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
+          {/* 5) Botones en columna para móvil */}
+          <div className="flex flex-col gap-4 w-full lg:w-auto lg:flex-row lg:gap-4">
             <a 
               href="#matricula" 
-              className="inline-flex items-center justify-center gap-[10px] h-[56px] px-[32px] rounded-[12px] whitespace-nowrap bg-[#8FB0FF] text-[#070C24] font-semibold hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] w-full lg:w-auto"
+              className="inline-flex items-center justify-center gap-[10px] h-[52px] px-5 rounded-[12px] whitespace-nowrap font-semibold transition-all duration-150 focus:outline-none w-full lg:w-auto lg:px-[32px] lg:h-[56px]"
+              style={{
+                backgroundColor: 'var(--accent)',
+                color: 'var(--accent-ink)',
+                fontWeight: '600'
+              }}
+              onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#A9BDFF'}
+              onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'var(--accent)'}
               onClick={handleCTAClick}
             >
               Inscríbete aquí
@@ -123,7 +130,20 @@ const HeroV4 = () => {
               href={whatsappLink}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center justify-center gap-2 text-[15px] font-medium text-[#BFD3FF] hover:text-white transition-colors duration-200 w-full lg:w-auto"
+              className="inline-flex items-center justify-center gap-2 h-[52px] px-5 rounded-[12px] whitespace-nowrap font-medium transition-all duration-150 focus:outline-none w-full lg:w-auto lg:h-[56px] lg:px-[32px]"
+              style={{
+                backgroundColor: 'transparent',
+                border: '1.5px solid rgba(255,255,255,.5)',
+                color: '#FFFFFF'
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = 'var(--accent)'
+                e.currentTarget.style.color = 'var(--accent-ink)'
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = 'transparent'
+                e.currentTarget.style.color = '#FFFFFF'
+              }}
             >
               Agenda una clase de prueba
               <ArrowRight size={16} className="stroke-current" strokeWidth={1.8} />
@@ -132,7 +152,7 @@ const HeroV4 = () => {
         </div>
 
         {/* 6) Fila de 4 tarjetas - abajo con padding-bottom */}
-        <div className="pb-12" style={{ marginTop: 'clamp(40px, 6svh, 64px)' }}>
+        <div className="pb-12" style={{ marginTop: '40px' }}>
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-3 lg:gap-5 items-stretch">
             {/* Tarjeta 1: Buscador por año - ocupa 2 columnas en móvil */}
             <div className="stat-card stat-card-animate col-span-2 sm:col-span-1 lg:col-span-1 p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '0ms' }}>

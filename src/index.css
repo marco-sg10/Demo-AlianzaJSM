@@ -17,6 +17,15 @@
 
 :root {
   /* Colores institucionales Alianza Lima */
+  --bg: #0B1426;
+  --surface: #111D36;
+  --line: rgba(255,255,255,.10);
+  --text: #F4F6FB;
+  --text-muted: #B4BDD0;
+  --accent: #8FA8FF;
+  --accent-ink: #0B1426;
+  
+  /* Colores legacy (mantener para compatibilidad) */
   --bg-hero: #0A1230;
   --azul-marino: #0A1230;
   --navy-900: #070D24;
@@ -535,6 +544,48 @@ html:not(.js) .reveal {
   /* Tarjetas premium en móvil */
   .stat-card {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+/* Evitar scroll horizontal en móvil */
+@media (max-width: 768px) {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  
+  html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+  
+  /* Grids responsive - evitar columnas fijas en móvil */
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
+  }
+  
+  /* Imágenes y videos */
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* Botón navbar en pantallas pequeñas */
+@media (max-width: 480px) {
+  .nav-cta-short {
+    display: block !important;
+  }
+  .nav-cta-long {
+    display: none !important;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 767px) {
+  .nav-cta-short {
+    display: none !important;
+  }
+  .nav-cta-long {
+    display: block !important;
   }
 }
 

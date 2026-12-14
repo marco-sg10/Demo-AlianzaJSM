@@ -19,11 +19,13 @@ const SedeV4 = () => {
           style={{ 
             paddingTop: 'clamp(16px, 3vh, 40px)',
             paddingBottom: '24px',
-            minHeight: 'calc(100svh - 80px)'
+            minHeight: 'calc(100svh - 80px)',
+            maxWidth: '100%',
+            overflow: 'hidden'
           }}
         >
           {/* Columna izquierda - 5 columnas */}
-          <div className="lg:col-span-5 flex flex-col gap-6 min-w-0" style={{ marginBlock: 'auto' }}>
+          <div className="lg:col-span-5 flex flex-col gap-6 min-w-0 max-w-full" style={{ marginBlock: 'auto' }}>
             {/* Eyebrow */}
             <div className="sede-block-animate reveal" style={{ animationDelay: '0ms' }}>
               <Eyebrow>
@@ -58,36 +60,37 @@ const SedeV4 = () => {
               </span>
             </div>
 
-            {/* Horarios - tabla compacta 2x3 */}
+            {/* Horarios - chips responsive */}
             <div className="sede-block-animate reveal" style={{ animationDelay: '210ms' }}>
-              <table className="w-full border-collapse">
-                <tbody>
-                  {grupos.map((grupo) => (
-                    <tr key={grupo.id} className="border-b border-[rgba(143,176,255,0.18)] last:border-b-0">
-                      <td className="py-3 pr-4 align-top">
-                        <span className="font-sans text-[16px] font-bold text-white block">
-                          {grupo.corto}
-                        </span>
-                      </td>
-                      <td className="py-3">
-                        <div className="flex flex-wrap gap-x-4 gap-y-2">
-                          {grupo.turnos.map((turno, idx) => (
-                            <div key={idx} className="flex items-center gap-2">
-                              <span className="font-sans text-[12px] font-semibold tracking-[0.12em] text-[#BFD3FF] uppercase">
-                                Turno {idx + 1}
-                              </span>
-                              <span className="font-sans text-[18px] font-bold text-white">
-                                {turno.hora}
-                              </span>
-                              {idx < grupo.turnos.length - 1 && <span className="text-[rgba(255,255,255,0.3)]">|</span>}
-                            </div>
-                          ))}
+              {grupos.map((grupo) => (
+                <div key={grupo.id} className="mb-6 last:mb-0">
+                  <h3 className="font-sans text-[16px] font-bold text-white mb-3">
+                    {grupo.corto}
+                  </h3>
+                  <div 
+                    className="grid gap-2"
+                    style={{
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))'
+                    }}
+                  >
+                    {grupo.turnos.map((turno, idx) => (
+                      <div 
+                        key={idx}
+                        className="bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] rounded-[10px] px-3 py-2.5 min-w-0"
+                      >
+                        <div className="flex items-center gap-2 mb-1">
+                          <span className="font-sans text-[12px] font-semibold tracking-[0.12em] text-[#BFD3FF] uppercase whitespace-nowrap">
+                            T{idx + 1}
+                          </span>
                         </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                        <span className="font-sans text-[14px] font-bold text-white block whitespace-nowrap overflow-hidden text-ellipsis">
+                          {turno.hora}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ))}
             </div>
 
             {/* Botón Cómo llegar */}
