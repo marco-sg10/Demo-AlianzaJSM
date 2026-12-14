@@ -149,7 +149,7 @@ const FAQV4 = () => {
             {preguntas.map((item, index) => (
               <div
                 key={index}
-                className={`rounded-[16px] overflow-hidden transition-all duration-250 faq-item-animate ${
+                className={`rounded-[12px] transition-all duration-250 faq-item-animate ${
                   openIndex === index ? 'border-[#8FB0FF]' : 'border-[rgba(143,176,255,0.18)]'
                 }`}
                 style={{
@@ -160,38 +160,38 @@ const FAQV4 = () => {
                   backgroundImage: openIndex === index 
                     ? 'linear-gradient(145deg, rgba(143,176,255,0.55), rgba(143,176,255,0.12) 45%, rgba(255,255,255,0.05))'
                     : 'none',
-                  animationDelay: `${index * 50}ms`
+                  animationDelay: `${index * 50}ms`,
+                  display: 'flex',
+                  flexDirection: 'column'
                 }}
               >
                 <button
                   id={`faq-button-${index}`}
-                  className="w-full h-[56px] sm:h-[52px] px-5 sm:px-4 grid grid-cols-[auto_1fr_auto] gap-4 items-center text-left hover:translate-x-1 transition-transform duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BFD3FF] focus-visible:ring-offset-3 focus-visible:ring-offset-[#0A1230]"
+                  className="w-full flex items-center gap-3 px-4 min-h-[64px] text-left hover:translate-x-1 transition-transform duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BFD3FF] focus-visible:ring-offset-3 focus-visible:ring-offset-[#0A1230]"
                   onClick={() => toggleQuestion(index)}
                   onKeyDown={(e) => handleKeyDown(e, index)}
                   aria-expanded={openIndex === index}
                   aria-controls={`faq-answer-${index}`}
                 >
                   <span 
-                    className={`font-display font-bold text-[20px] sm:text-[18px] ${
-                      openIndex === index ? 'text-white' : 'text-[#8FB0FF]'
-                    }`}
+                    className="flex-shrink-0 w-[28px] font-display font-bold text-[20px] sm:text-[18px] text-white"
                     style={{ opacity: openIndex === index ? 1 : 0.8 }}
                   >
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="font-sans text-[18px] sm:text-[16px] font-semibold text-white">
+                  <span className="flex-1 min-w-0 font-sans text-[16px] sm:text-[16px] font-semibold text-white leading-[1.3] text-left">
                     {item.pregunta}
                   </span>
                   <div 
-                    className="w-8 h-8 rounded-full flex items-center justify-center border border-[rgba(143,176,255,0.35)] transition-transform duration-250"
+                    className="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center border border-[rgba(143,176,255,0.35)] transition-transform duration-200"
                     style={{
                       transform: openIndex === index ? 'rotate(45deg)' : 'rotate(0deg)'
                     }}
                   >
                     {openIndex === index ? (
-                      <X size={16} className="text-white" strokeWidth={2} />
+                      <X size={18} className="text-white" strokeWidth={2} />
                     ) : (
-                      <Plus size={16} className="text-[#8FB0FF]" strokeWidth={2} />
+                      <Plus size={18} className="text-[#8FB0FF]" strokeWidth={2} />
                     )}
                   </div>
                 </button>
@@ -205,7 +205,7 @@ const FAQV4 = () => {
                   aria-hidden={openIndex !== index}
                 >
                   <div style={{ overflow: 'hidden', minHeight: 0 }}>
-                    <div className="px-5 sm:px-4 pb-4 pl-[65px] sm:pl-4 font-sans text-[15px] leading-[1.55] text-[rgba(255,255,255,0.78)]">
+                    <div className="px-4 pb-4 font-sans text-[15px] leading-[1.6] text-[#C9D2E8]">
                       {typeof item.respuesta === 'string' ? item.respuesta : item.respuesta}
                     </div>
                   </div>
