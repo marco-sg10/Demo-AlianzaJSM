@@ -11,8 +11,11 @@ import FAQV4 from '../components/FAQV4'
 import FooterV4 from '../components/FooterV4'
 import SceneNav from '../components/SceneNav'
 import { BuscadorProvider } from '../context/BuscadorContext'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 const HomePageV4 = () => {
+  useScrollReveal()
+  
   const scenes = [
     { id: 'inicio', label: 'Inicio' },
     { id: 'identidad', label: 'Identidad' },
@@ -37,7 +40,7 @@ const HomePageV4 = () => {
         <MatriculaV4 />
         <SedeV4 />
         <ContactoV4 />
-        <section id="faq-footer" className="scene flex flex-col" style={{ height: 'calc(100svh - 80px)', minHeight: '640px' }}>
+        <section id="faq-footer" className="scene no-snap flex flex-col" style={{ height: 'calc(100svh - 80px)', minHeight: '640px' }}>
           <FAQV4 />
           <FooterV4 />
         </section>

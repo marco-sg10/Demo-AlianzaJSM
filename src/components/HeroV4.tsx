@@ -109,11 +109,11 @@ const HeroV4 = () => {
             Se juega con el corazón. Se crece con el club.
           </p>
 
-          {/* 5) Fila de 2 botones */}
-          <div className="flex gap-3 flex-wrap lg:flex-row flex-col w-full lg:w-auto">
+          {/* 5) Botón principal único */}
+          <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
             <a 
               href="#matricula" 
-              className="inline-flex items-center justify-center gap-[10px] h-[52px] lg:h-[56px] px-[28px] rounded-[12px] whitespace-nowrap bg-[#8FB0FF] text-[#070C24] font-semibold hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] w-full lg:w-auto"
+              className="inline-flex items-center justify-center gap-[10px] h-[56px] px-[32px] rounded-[12px] whitespace-nowrap bg-[#8FB0FF] text-[#070C24] font-semibold hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] w-full lg:w-auto"
               onClick={handleCTAClick}
             >
               Inscríbete aquí
@@ -123,9 +123,10 @@ const HeroV4 = () => {
               href={whatsappLink}
               target="_blank"
               rel="noopener"
-              className="inline-flex items-center justify-center gap-[10px] h-[52px] lg:h-[56px] px-[28px] rounded-[12px] whitespace-nowrap bg-transparent text-white font-semibold border-[1.5px] border-[rgba(255,255,255,0.55)] hover:bg-[rgba(255,255,255,0.1)] transition-colors duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] w-full lg:w-auto"
+              className="inline-flex items-center justify-center gap-2 text-[15px] font-medium text-[#BFD3FF] hover:text-white transition-colors duration-200 w-full lg:w-auto"
             >
               Agenda una clase de prueba
+              <ArrowRight size={16} className="stroke-current" strokeWidth={1.8} />
             </a>
           </div>
         </div>
@@ -219,7 +220,7 @@ const HeroV4 = () => {
     {/* Franja blanca animada - fuera del hero, mismo bloque de scroll */}
     <div 
       className="w-full bg-white border-t-[3px] border-[#1E4FD8] flex items-center overflow-hidden flex-shrink-0"
-      style={{ height: 'var(--strip-h)', marginTop: '32px' }}
+      style={{ height: 'var(--strip-h)', marginTop: '8px' }}
     >
       <div className="flex gap-8 items-center whitespace-nowrap animate-[ticker-marquee_45s_linear_infinite]">
         <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">MATRÍCULA VERANO 2027 · S/ 380</span>

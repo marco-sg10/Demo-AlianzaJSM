@@ -54,11 +54,11 @@ const RutaV4 = () => {
       </svg>
 
       <SectionContainer className="py-12 lg:py-12 relative" style={{ zIndex: 1 }}>
-        <div className="flex flex-col" style={{ minHeight: 'calc(100svh - 80px)', marginBlock: 'auto', gap: '40px' }}>
+        <div className="flex flex-col" style={{ minHeight: 'calc(100svh - 80px)', marginBlock: 'auto', gap: '48px' }}>
           {/* Bloque A - Cabecera */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-[56px] items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-[64px] items-end">
             {/* Izquierda */}
-            <div>
+            <div className="reveal">
               <Eyebrow>
                 RUTA FORMATIVA
               </Eyebrow>
@@ -69,14 +69,13 @@ const RutaV4 = () => {
             </div>
 
             {/* Derecha */}
-            <p className="font-sans text-[18px] font-normal leading-[1.65] text-[rgba(255,255,255,0.78)] max-w-[46ch]">
+            <p className="font-sans text-[18px] font-normal leading-[1.65] text-[rgba(255,255,255,0.78)] max-w-[46ch] reveal">
               Cuatro etapas pensadas para que cada niño avance a su ritmo.
-              {/* // CONFIRMAR: "y, si tiene condiciones, llegue a ser visto por el club" - verificar con cliente */}
             </p>
           </div>
 
           {/* Bloque B - Escalera de progreso */}
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-5 items-end relative" style={{ minHeight: '360px' }}>
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-6 items-end relative reveal" style={{ minHeight: '380px' }}>
             {/* Línea vertical conectora (solo móvil) */}
             <div className="absolute left-[19px] top-0 bottom-0 w-[2px] bg-[rgba(143,176,255,0.35)] lg:hidden" />
             

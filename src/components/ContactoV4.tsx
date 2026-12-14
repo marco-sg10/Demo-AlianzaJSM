@@ -127,27 +127,27 @@ const ContactoV4 = () => {
           style={{ minHeight: 'calc(100svh - 80px)' }}
         >
           {/* Columna izquierda */}
-          <div className="flex flex-col gap-5 order-2 lg:order-1">
+          <div className="flex flex-col gap-6 order-2 lg:order-1">
             {/* Cabecera */}
-            <div className="contacto-block-animate" style={{ animationDelay: '0ms' }}>
+            <div className="contacto-block-animate reveal" style={{ animationDelay: '0ms' }}>
               <Eyebrow>
                 INFORMES
               </Eyebrow>
               <SectionTitle className="mt-4">
-                <span className="block text-[clamp(1.5rem,2.2vw,2rem)]">CONTÁCTANOS</span>
-                <span className="block text-[#8FB0FF] text-[clamp(1.5rem,2.2vw,2rem)] whitespace-nowrap">
+                <span className="block text-[clamp(2rem,3.5vw,3rem)]">CONTÁCTANOS</span>
+                <span className="block text-[#8FB0FF] text-[clamp(2rem,3.5vw,3rem)] whitespace-nowrap">
                   Y AGENDA TU CLASE DE PRUEBA
                 </span>
               </SectionTitle>
             </div>
 
             {/* Párrafo */}
-            <p className="font-sans text-[17px] leading-[1.6] text-[rgba(255,255,255,0.78)] max-w-[46ch] contacto-block-animate" style={{ animationDelay: '80ms' }}>
+            <p className="font-sans text-[17px] leading-[1.6] text-[rgba(255,255,255,0.78)] max-w-[46ch] contacto-block-animate reveal" style={{ animationDelay: '80ms' }}>
               Déjanos tus datos y te escribimos para coordinar la clase de prueba en la categoría de tu hijo.
             </p>
 
             {/* Teléfonos */}
-            <div className="space-y-3 contacto-block-animate" style={{ animationDelay: '160ms' }}>
+            <div className="space-y-3 contacto-block-animate reveal" style={{ animationDelay: '160ms' }}>
               {telefonos.map((tel, index) => (
                 <div 
                   key={index}
@@ -191,7 +191,7 @@ const ContactoV4 = () => {
             </div>
 
             {/* Dirección */}
-            <div className="pt-4 border-t border-[rgba(143,176,255,0.18)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 contacto-block-animate" style={{ animationDelay: '240ms' }}>
+            <div className="pt-4 border-t border-[rgba(143,176,255,0.18)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 contacto-block-animate reveal" style={{ animationDelay: '240ms' }}>
               <div className="flex items-center gap-3">
                 <MapPin size={20} className="text-[#8FB0FF]" strokeWidth={2} />
                 <span className="font-sans text-[15px] font-semibold text-white">
@@ -210,7 +210,7 @@ const ContactoV4 = () => {
 
           {/* Columna derecha - Formulario */}
           <div 
-            className="relative rounded-[24px] overflow-hidden contacto-form-animate order-1 lg:order-2 self-center"
+            className="relative rounded-[24px] overflow-hidden contacto-form-animate reveal order-1 lg:order-2 self-center"
             style={{
               background: 'linear-gradient(155deg, rgba(20,33,86,0.82), rgba(9,15,44,0.9))',
               backdropFilter: 'blur(14px)',

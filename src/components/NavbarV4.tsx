@@ -133,8 +133,8 @@ const NavbarV4 = () => {
           {/* Derecha: botón CTA */}
           <a 
             href="#matricula" 
-            className="font-sans h-[44px] px-5 text-[16px] font-semibold rounded-[12px] bg-[#8FB0FF] text-navy-950 inline-flex items-center justify-center gap-2.5 border-1.5px border-transparent cursor-pointer hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] md:hidden"
-            style={{ height: '40px', padding: '0 14px', fontSize: '14px', whiteSpace: 'nowrap' }}
+            className="font-sans inline-flex items-center justify-center h-[44px] px-[22px] text-[16px] font-semibold rounded-[12px] bg-[#8FB0FF] text-navy-950 gap-2.5 border-1.5px border-transparent cursor-pointer hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] md:hidden"
+            style={{ height: '40px', padding: '0 14px', fontSize: '14px', whiteSpace: 'nowrap', lineHeight: '40px' }}
           >
             <span className="hidden sm:inline">Inscríbete aquí</span>
             <span className="sm:hidden">Inscríbete</span>
@@ -142,7 +142,8 @@ const NavbarV4 = () => {
 
           <a 
             href="#matricula" 
-            className="font-sans h-[44px] px-5 text-[16px] font-semibold rounded-[12px] bg-[#8FB0FF] text-navy-950 inline-flex items-center justify-center gap-2.5 border-1.5px border-transparent cursor-pointer hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] hidden md:block"
+            className="font-sans inline-flex items-center justify-center h-[44px] px-[22px] text-[16px] font-semibold rounded-[12px] bg-[#8FB0FF] text-navy-950 gap-2.5 border-1.5px border-transparent cursor-pointer hover:bg-[#A9C4FF] hover:-translate-y-0.5 transition-all duration-250 focus:outline-none focus:outline-[2px] focus:outline-[#BFD3FF] focus:outline-offset-[3px] hidden md:block"
+            style={{ lineHeight: '44px' }}
           >
             Inscríbete aquí
           </a>

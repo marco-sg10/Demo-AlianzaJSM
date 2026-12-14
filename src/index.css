@@ -37,6 +37,20 @@
   --nav-h: 80px;
   --strip-h: 56px; /* Alto de la franja blanca con borde azul */
   
+  /* Tokens con vh para escalado vertical en escritorio */
+  --gap-s: clamp(8px, 1.2vh, 14px);
+  --gap-m: clamp(12px, 2vh, 24px);
+  --gap-l: clamp(20px, 3.5vh, 48px);
+  --h2: clamp(32px, 5.2vh, 64px);
+  --pad-scene: calc(var(--nav-h) + clamp(12px, 2.5vh, 32px)) 0 clamp(12px, 2.5vh, 28px);
+  
+  /* Radios consistentes */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 99px;
+  
   /* Tipografía - Barlow Condensed y Barlow */
   --font-condensed: 'Barlow Condensed', sans-serif;
   --font-body: 'Barlow', sans-serif;
@@ -62,6 +76,7 @@
   
   /* Easing */
   --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --ease-in-out-cubic: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 * {
@@ -71,13 +86,12 @@
 }
 
 html {
-  scroll-behavior: smooth;
   scroll-padding-top: 80px;
   color-scheme: dark;
-  scroll-snap-type: y mandatory;
 }
 
-@media (max-width: 1023px) {
+/* Scroll-snap solo en escritorio con mouse/trackpad */
+@media (hover: hover) and (pointer: fine) and (min-width: 1024px) and (min-height: 700px) {
   html {
     scroll-snap-type: y proximity;
   }
@@ -88,8 +102,6 @@ html {
     scroll-behavior: auto;
   }
 }
-
-/* Scroll-snap eliminado según solicitud */
 
 body {
   font-family: 'Barlow', system-ui, sans-serif;
@@ -237,24 +249,29 @@ h4 {
 /* Text wrap balance para títulos */
 h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* Text wrap pretty para párrafos */
 p {
   text-wrap: pretty;
   max-width: 66ch;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 #root {
   min-height: 100vh;
 }
 
-/* Scene - escenas con padding normal */
+/* Scene - escenas con min-height para scroll fluido */
 .scene {
   position: relative;
   padding: 56px 0 56px;
   overflow: hidden;
   isolation: isolate;
+  min-height: 100svh;
 }
 
 @media (min-width: 1024px) {
@@ -269,35 +286,35 @@ p {
   }
 }
 
-/* Reveal animation */
-.rv {
-  transition: opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
+/* Sin scroll-snap - scroll fluido en todos los dispositivos */
 
-.js .rv {
+/* Reveal animation - scroll reveal */
+.reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(20px);
+  transition: opacity 550ms cubic-bezier(0.2, 0.7, 0.2, 1), transform 550ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.js .scene.in .rv {
+.reveal.is-visible {
   opacity: 1;
-  transform: none;
+  transform: translateY(0);
 }
 
-.js .scene.in .rv:nth-child(2) {
-  transition-delay: 0.08s;
+/* Sin JS, todo visible */
+html:not(.js) .reveal {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.js .scene.in .rv:nth-child(3) {
-  transition-delay: 0.16s;
-}
-
-.js .scene.in .rv:nth-child(4) {
-  transition-delay: 0.24s;
-}
-
-.js .scene.in .rv:nth-child(5) {
-  transition-delay: 0.32s;
+/* prefers-reduced-motion: sin animaciones */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Marquee animation */
@@ -474,19 +491,54 @@ p {
   }
 }
 
-/* Scroll snap para secciones */
-.scene {
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
-  min-height: calc(100svh - 80px);
-  padding: 48px 0 56px;
+/* Responsive mejorado para móvil */
+@media (max-width: 768px) {
+  /* Botones en móvil - ancho completo, sin desbordamiento */
+  .button,
+  a[class*="bg-[#8FB0FF"] {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* Tarjetas stat-card en móvil */
+  .stat-card {
+    min-width: 0;
+    width: 100%;
+  }
+  
+  /* Texto en móvil - sin desbordamiento */
+  h1, h2, h3, h4, h5, h6 {
+    word-break: break-word;
+    hyphens: auto;
+  }
+  
+  /* Imágenes en móvil */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
-/* Hero es especial: altura exacta menos franja */
-.scene.hero {
-  min-height: 680px;
-  padding: 0;
+/* Toque premium para móvil */
+@media (max-width: 768px) {
+  /* Mejorar contraste y legibilidad */
+  .scene {
+    padding: 40px 16px;
+  }
+  
+  /* Botones premium en móvil */
+  a[class*="bg-[#8FB0FF]"] {
+    box-shadow: 0 4px 12px rgba(143, 176, 255, 0.3);
+  }
+  
+  /* Tarjetas premium en móvil */
+  .stat-card {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
 }
+
+/* Scroll snap eliminado - scroll fluido */
 
 /* Animaciones de entrada para Identidad */
 @keyframes fade-up {

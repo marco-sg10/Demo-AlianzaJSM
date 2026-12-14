@@ -62,11 +62,11 @@ const ExperienciaV4 = () => {
       }}
     >
       <SectionContainer className="py-12">
-        <div className="flex flex-col" style={{ minHeight: 'calc(100svh - 80px)', marginBlock: 'auto', gap: '32px' }}>
+        <div className="flex flex-col" style={{ minHeight: 'calc(100svh - 80px)', marginBlock: 'auto', gap: '40px' }}>
           {/* Bloque A - Cabecera */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-[56px] items-end">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-[64px] items-end">
             {/* Izquierda */}
-            <div>
+            <div className="reveal">
               <Eyebrow>
                 VIVE LA ACADEMIA
               </Eyebrow>
@@ -77,7 +77,7 @@ const ExperienciaV4 = () => {
             </div>
 
             {/* Derecha */}
-            <div>
+            <div className="reveal">
               <p className="font-sans text-[18px] font-normal leading-[1.65] text-[rgba(255,255,255,0.78)] max-w-[46ch]">
                 Entrenamientos, partidos y el ambiente del campo. Conoce nuestra metodología antes de venir.
               </p>

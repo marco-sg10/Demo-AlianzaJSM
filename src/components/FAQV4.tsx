@@ -75,9 +75,9 @@ const FAQV4 = () => {
           style={{ width: '100%' }}
         >
           {/* Columna izquierda - compacta */}
-          <div className="flex flex-col gap-6 faq-left-animate lg:flex hidden" style={{ animationDelay: '0ms', alignSelf: 'center' }}>
+          <div className="flex flex-col gap-6 faq-left-animate lg:flex hidden reveal" style={{ animationDelay: '0ms', alignSelf: 'center' }}>
             {/* Cabecera */}
-            <div>
+            <div className="reveal">
               <Eyebrow>
                 PREGUNTAS FRECUENTES
               </Eyebrow>
@@ -89,7 +89,7 @@ const FAQV4 = () => {
 
             {/* Tarjeta de ayuda */}
             <div 
-              className="rounded-[20px] overflow-hidden"
+              className="rounded-[20px] overflow-hidden reveal"
               style={{
                 background: 'linear-gradient(155deg, rgba(20,33,86,0.82), rgba(9,15,44,0.9))',
                 backdropFilter: 'blur(14px)',

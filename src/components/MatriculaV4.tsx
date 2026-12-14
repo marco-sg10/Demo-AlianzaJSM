@@ -50,10 +50,10 @@ const MatriculaV4 = () => {
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-[rgba(10,18,48,0.08)]" />
 
       <SectionContainer className="py-10">
-        <div className="flex flex-col" style={{ minHeight: 'calc(100svh - 80px)', marginBlock: 'auto', gap: 'clamp(16px,2vh,24px)' }}>
+        <div className="flex flex-col" style={{ minHeight: 'calc(100svh - 80px)', marginBlock: 'auto', gap: 'clamp(24px,3vh,32px)' }}>
           {/* Cabecera - fila única */}
-          <div className="flex flex-col sm:flex-row justify-between items-end gap-4">
-            <div>
+          <div className="flex flex-col sm:flex-row justify-between items-end gap-6">
+            <div className="reveal">
               <Eyebrow variant="light">
                 MATRÍCULA VERANO 2027
               </Eyebrow>
@@ -62,13 +62,13 @@ const MatriculaV4 = () => {
                 <span className="block text-[#1E4FD8] whitespace-nowrap">PRIMER DÍA</span>
               </SectionTitle>
             </div>
-            <p className="font-sans text-[14px] text-[rgba(7,12,36,0.7)] text-right">
+            <p className="font-sans text-[14px] text-[rgba(7,12,36,0.7)] text-right reveal">
               El uniforme mostrado es imagen referencial.
             </p>
           </div>
 
           {/* Tablero de 3 columnas */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr_1fr] gap-5 items-stretch" style={{ flex: 1, minHeight: 0 }}>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr_1fr] gap-6 items-stretch reveal" style={{ flex: 1, minHeight: 0 }}>
             {/* Columna 1 - Tarjeta de precio */}
             <div 
               className="rounded-[24px] p-6 lg:p-8 flex flex-col relative matricula-card-animate hover:-translate-y-1 transition-transform duration-300"

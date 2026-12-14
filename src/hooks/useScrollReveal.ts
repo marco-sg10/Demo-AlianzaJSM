@@ -1,0 +1,66 @@
+import { useEffect, useRef } from 'react'
+
+export const useScrollReveal = () => {
+  const observerRef = useRef<IntersectionObserver | null>(null)
+
+  useEffect(() => {
+    // Respetar prefers-reduced-motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) {
+      // Marcar todos los elementos como visibles inmediatamente
+      document.querySelectorAll('.reveal').forEach(el => {
+        el.classList.add('is-visible')
+      })
+      return
+    }
+
+    const revealElements = document.querySelectorAll('.reveal:not(.is-visible)')
+    
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const element = entry.target as HTMLElement
+            
+            // Stagger para hermanos
+            const siblings = Array.from(element.parentElement?.children || [])
+              .filter((child): child is HTMLElement => child instanceof HTMLElement && child.classList.contains('reveal'))
+              .filter((child) => !child.classList.contains('is-visible'))
+            
+            const index = siblings.indexOf(element)
+            const delay = Math.min(index * 70, 280) // Máximo 5 elementos (4 * 70ms)
+            
+            setTimeout(() => {
+              element.classList.add('is-visible')
+            }, delay)
+            
+            // Unobserve después de revelar
+            observer.unobserve(element)
+          }
+        })
+      },
+      {
+        threshold: 0.15,
+        rootMargin: '0px 0px -8% 0px'
+      }
+    )
+
+    // Marcar elementos ya visibles al cargar (recarga a mitad de página)
+    revealElements.forEach((element) => {
+      const rect = element.getBoundingClientRect()
+      if (rect.top < window.innerHeight) {
+        element.classList.add('is-visible')
+      } else {
+        observer.observe(element)
+      }
+    })
+
+    observerRef.current = observer
+
+    return () => {
+      observer.disconnect()
+    }
+  }, [])
+
+  return observerRef
+}

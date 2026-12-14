@@ -107,23 +107,23 @@ const CategoriasV4 = () => {
       <div className="mx-auto max-w-[1248px] px-6 py-12">
         <div className="flex flex-col" style={{ marginBlock: 'auto' }}>
           {/* Bloque A - Cabecera en 2 columnas */}
-          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-[56px] items-end mb-8">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-8 lg:gap-[64px] items-end mb-10">
             {/* Izquierda: texto */}
-            <div className="identidad-animate" style={{ animationDelay: '0ms' }}>
+            <div className="identidad-animate reveal" style={{ animationDelay: '0ms' }}>
               <Eyebrow>
                 PROGRAMAS Y CATEGORÍAS
               </Eyebrow>
-              <h2 className="font-display font-extrabold leading-[1.02] tracking-[0.005em] text-white uppercase text-[clamp(1.875rem,3.2vw,2.75rem)] mt-4">
+              <h2 className="font-display font-extrabold leading-[1.02] tracking-[0.005em] text-white uppercase text-[clamp(2rem,3.5vw,3rem)] mt-4">
                 <span className="block whitespace-nowrap">ENCUENTRA LA CATEGORÍA</span>
                 <span className="block text-[#8FB0FF] whitespace-nowrap">DE TU HIJO</span>
               </h2>
-              <p className="font-sans text-[18px] font-normal leading-[1.65] text-[rgba(255,255,255,0.78)] max-w-[52ch] mt-4">
+              <p className="font-sans text-[18px] font-normal leading-[1.65] text-[rgba(255,255,255,0.78)] max-w-[52ch] mt-5">
                 Escribe el año de nacimiento y ve al instante su categoría, días y horario.
               </p>
             </div>
 
             {/* Derecha: buscador premium */}
-            <div className="stat-card p-6 identidad-animate" style={{ animationDelay: '70ms' }}>
+            <div className="stat-card p-6 identidad-animate reveal" style={{ animationDelay: '70ms' }}>
               <label className="font-sans text-[13px] font-bold tracking-[0.14em] text-[#BFD3FF] uppercase block mb-4">
                 AÑO DE NACIMIENTO
               </label>
@@ -135,7 +135,7 @@ const CategoriasV4 = () => {
                   placeholder="Ej. 2014"
                   value={anio}
                   onChange={(e) => handleInputChange(e.target.value)}
-                  className="flex-1 min-w-0 h-[52px] rounded-[12px] bg-[rgba(255,255,255,0.06)] px-4 text-[20px] font-semibold placeholder:text-[rgba(255,255,255,0.5)] border border-[rgba(255,255,255,0.14)] focus:border-[#8FB0FF] focus:outline-none focus:ring-[3px] focus:ring-[rgba(143,176,255,0.2)]"
+                  className="flex-1 min-w-0 h-[56px] rounded-[12px] bg-[rgba(255,255,255,0.06)] px-4 text-[20px] font-semibold placeholder:text-[rgba(255,255,255,0.5)] border border-[rgba(255,255,255,0.14)] focus:border-[#8FB0FF] focus:outline-none focus:ring-[3px] focus:ring-[rgba(143,176,255,0.2)]"
                 />
                 <button 
                   type="submit"
@@ -144,17 +144,30 @@ const CategoriasV4 = () => {
                   Buscar
                 </button>
               </form>
-              {/* Resultado */}
-              <div className="h-[56px] mt-4 flex items-center" aria-live="polite">
+              {/* Resultado estructurado */}
+              <div className="mt-4" aria-live="polite">
                 {categoriaEncontrada ? (
-                  <div className="flex items-center gap-3 bg-[rgba(143,176,255,0.14)] border border-[rgba(143,176,255,0.3)] rounded-[12px] px-4 py-2">
-                    <Check size={18} className="text-[#8FB0FF]" />
-                    <span className="font-sans text-[14px] text-white">
-                      {categoriaEncontrada.nombre} · {categoriaEncontrada.dias} · {categoriaEncontrada.turno} · {categoriaEncontrada.horario}
-                    </span>
+                  <div className="bg-[rgba(143,176,255,0.14)] border border-[rgba(143,176,255,0.3)] rounded-[12px] p-4">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Check size={18} className="text-[#8FB0FF]" />
+                      <span className="font-sans text-[13px] font-bold text-[#BFD3FF] uppercase tracking-[0.14em]">
+                        Categoría encontrada
+                      </span>
+                    </div>
+                    <div className="flex flex-col gap-1">
+                      <span className="font-sans text-[15px] font-semibold text-white">
+                        {categoriaEncontrada.nombre}
+                      </span>
+                      <span className="font-sans text-[13px] text-[rgba(255,255,255,0.85)]">
+                        {categoriaEncontrada.dias} · {categoriaEncontrada.turno}
+                      </span>
+                      <span className="font-sans text-[13px] text-[rgba(255,255,255,0.85)]">
+                        {categoriaEncontrada.horario}
+                      </span>
+                    </div>
                   </div>
                 ) : anio && !isValidYear(anio) ? (
-                  <span className="font-sans text-[14px] text-[rgba(255,255,255,0.7)]">
+                  <span className="font-sans text-[13px] text-[rgba(255,255,255,0.7)]">
                     Aún no tenemos categoría para ese año.{' '}
                     <a 
                       href={whatsappLink}
@@ -166,7 +179,7 @@ const CategoriasV4 = () => {
                     </a>
                   </span>
                 ) : (
-                  <span className="font-sans text-[14px] text-[rgba(255,255,255,0.7)]">
+                  <span className="font-sans text-[13px] text-[rgba(255,255,255,0.7)]">
                     Años disponibles: 2007 a 2023
                   </span>
                 )}
@@ -194,7 +207,7 @@ const CategoriasV4 = () => {
                 </button>
               ))}
             </div>
-            <span className="font-sans text-[14px] text-[rgba(255,255,255,0.7)]">
+            <span className="font-sans text-[13px] text-[rgba(255,255,255,0.7)]">
               Edades calculadas al {TEMPORADA}
             </span>
           </div>
@@ -216,7 +229,7 @@ const CategoriasV4 = () => {
                     </div>
                     <div className="flex items-center gap-2">
                       <Clock size={18} className="text-[#8FB0FF]" />
-                      <span className="font-sans text-[clamp(1rem,2vw,18px)] font-semibold text-white">
+                      <span className="font-sans text-[clamp(1rem,2vw,18px)] font-semibold text-white whitespace-nowrap">
                         {turno.hora}
                       </span>
                     </div>
@@ -235,7 +248,7 @@ const CategoriasV4 = () => {
                           target="_blank"
                           rel="noopener"
                           onClick={() => trackWhatsAppClick('categorias')}
-                          className={`flex justify-between items-center p-[18px_24px] sm:p-[18px_24px] border-b border-[rgba(255,255,255,0.08)] last:border-b-0 hover:bg-[rgba(143,176,255,0.08)] transition-colors duration-200 ${
+                          className={`flex flex-col sm:flex-row justify-between items-start sm:items-center p-[18px_24px] sm:p-[18px_24px] border-b border-[rgba(255,255,255,0.08)] last:border-b-0 hover:bg-[rgba(143,176,255,0.08)] transition-colors duration-200 gap-2 sm:gap-0 ${
                             isHighlighted ? 'bg-[rgba(143,176,255,0.15)]' : ''
                           }`}
                           style={{
@@ -245,12 +258,12 @@ const CategoriasV4 = () => {
                             } : {})
                           }}
                         >
-                          <span className={`font-display font-bold text-[clamp(2rem,2.6vw,2.5rem)] leading-none whitespace-nowrap ${
+                          <span className={`font-display font-bold text-[clamp(1.5rem,1.9vw,2rem)] leading-none whitespace-nowrap ${
                             isHighlighted ? 'text-[#8FB0FF]' : 'text-white'
                           }`}>
                             {cat.nombre}
                           </span>
-                          <span className="font-sans text-[13px] font-bold bg-[rgba(143,176,255,0.14)] text-[#BFD3FF] border border-[rgba(143,176,255,0.3)] rounded-[999px] px-3 py-1.5 whitespace-nowrap">
+                          <span className="font-sans text-[13px] font-bold bg-[rgba(143,176,255,0.14)] text-[#BFD3FF] border border-[rgba(143,176,255,0.3)] rounded-[999px] px-3 py-1.5 whitespace-nowrap flex-shrink-0">
                             {calcularEdad(cat.anioMin, cat.anioMax)}
                           </span>
                         </a>
