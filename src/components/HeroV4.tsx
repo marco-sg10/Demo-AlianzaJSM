@@ -29,7 +29,7 @@ const HeroV4 = () => {
       <section 
         id="inicio" 
         className="scene hero in bg-navy-900 flex flex-col relative"
-        style={{ height: 'auto', minHeight: '100svh' }}
+        style={{ height: 'auto', minHeight: 'calc(100svh - 56px)' }}
         data-label="Inicio"
         aria-label="Inicio"
       >
@@ -73,11 +73,11 @@ const HeroV4 = () => {
       </div>
 
       {/* Contenedor principal - mismo que el header */}
-      <div className="mx-auto w-full max-w-[1248px] px-5 flex-1 flex flex-col lg:pt-16 lg:px-6" style={{ paddingTop: 'calc(64px + 24px)', paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))' }}>
+      <div className="mx-auto w-full max-w-[1248px] px-5 flex-1 flex flex-col lg:pt-16 lg:px-6" style={{ paddingTop: 'calc(64px + 20px)', paddingBottom: '0px' }}>
         {/* Bloque de texto - centrado con margin-block:auto */}
-        <div className="flex flex-col items-start gap-4 lg:gap-6" style={{ marginBlock: 'auto' }}>
+        <div className="flex flex-col items-start gap-3 lg:gap-4" style={{ marginBlock: 'auto' }}>
           {/* 1) Chip pill */}
-          <div className="flex items-center" style={{ marginTop: '24px' }}>
+          <div className="flex items-center" style={{ marginTop: '20px' }}>
             <a 
               href="#matricula" 
               className="inline-flex items-center gap-2 h-[36px] px-4 border border-[#3A4B86] rounded-[99px] bg-[rgba(255,255,255,0.05)] hover:bg-[rgba(255,255,255,0.1)] transition-colors"
@@ -100,7 +100,7 @@ const HeroV4 = () => {
           </h1>
 
           {/* 3) Texto descriptivo */}
-          <p className="font-sans text-[16px] lg:text-[17px] font-normal leading-[1.6] text-white max-w-[640px]" style={{ textShadow: '0 1px 12px rgba(0,0,0,.4)' }}>
+          <p className="font-sans text-[16px] lg:text-[17px] font-normal leading-[1.5] text-white max-w-[640px]" style={{ textShadow: '0 1px 12px rgba(0,0,0,.4)' }}>
             Academia oficial de fútbol formativo en San Juan de Miraflores. Entrenamos a niños y jóvenes de {rangoEdades} en {totalCategorias} categorías, de lunes a sábado, en el Campo La 10.
           </p>
 
@@ -155,7 +155,7 @@ const HeroV4 = () => {
         <div className="pb-12" style={{ marginTop: '40px' }}>
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr] gap-3 lg:gap-5 items-stretch">
             {/* Tarjeta 1: Buscador por año - ocupa 2 columnas en móvil */}
-            <div className="stat-card stat-card-animate col-span-2 sm:col-span-1 lg:col-span-1 p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '0ms' }}>
+            <div className="stat-card stat-card-animate col-span-2 sm:col-span-1 lg:col-span-1 p-[14px] lg:p-[16px_18px]" style={{ animationDelay: '0ms' }}>
               <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Calendar size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
@@ -186,7 +186,7 @@ const HeroV4 = () => {
             </div>
 
             {/* Tarjeta 2: Edades */}
-            <div className="stat-card stat-card-animate p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '80ms' }}>
+            <div className="stat-card stat-card-animate p-[14px] lg:p-[16px_18px]" style={{ animationDelay: '80ms' }}>
               <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Users size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
@@ -201,7 +201,7 @@ const HeroV4 = () => {
             </div>
 
             {/* Tarjeta 3: Horarios */}
-            <div className="stat-card stat-card-animate p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '160ms' }}>
+            <div className="stat-card stat-card-animate p-[14px] lg:p-[16px_18px]" style={{ animationDelay: '160ms' }}>
               <div className="flex items-center gap-3" style={{ marginBottom: '12px' }}>
                 <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
                   <Clock size={18} className="text-[#BFD3FF]" strokeWidth={1.8} />
@@ -216,7 +216,7 @@ const HeroV4 = () => {
             </div>
 
             {/* Tarjeta 4: Sede - ocupa 2 columnas en móvil */}
-            <a href="#sede" className="stat-card stat-card-animate group col-span-2 sm:col-span-1 lg:col-span-1 p-[18px] lg:p-[20px_22px]" style={{ animationDelay: '240ms' }}>
+            <a href="#sede" className="stat-card stat-card-animate group col-span-2 sm:col-span-1 lg:col-span-1 p-[14px] lg:p-[16px_18px]" style={{ animationDelay: '240ms' }}>
               <div className="flex items-center justify-between" style={{ marginBottom: '12px' }}>
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-[10px] bg-[rgba(143,176,255,0.12)] border border-[rgba(143,176,255,0.25)] flex items-center justify-center">
@@ -237,31 +237,60 @@ const HeroV4 = () => {
       </div>
     </section>
 
-    {/* Franja blanca animada - fuera del hero, mismo bloque de scroll */}
+    {/* Franja blanca animada - fuera del hero para ancho completo */}
     <div 
-      className="w-full bg-white border-t-[3px] border-[#1E4FD8] flex items-center overflow-hidden flex-shrink-0"
-      style={{ height: 'var(--strip-h)', marginTop: '8px' }}
+      className="w-full bg-white flex items-center overflow-hidden flex-shrink-0"
+      style={{ 
+        height: '56px',
+        borderTop: '3px solid #2F5BEA',
+        width: '100vw',
+        marginLeft: 'calc(50% - 50vw)'
+      }}
     >
-      <div className="flex gap-8 items-center whitespace-nowrap animate-[ticker-marquee_45s_linear_infinite]">
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">MATRÍCULA VERANO 2027 · S/ 380</span>
-        <span className="w-2 h-2 rounded-full bg-[#1E4FD8]" />
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">UNIFORME Y PRIMER MES INCLUIDOS</span>
-        <span className="w-2 h-2 rounded-full bg-[#1E4FD8]" />
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">CAMPO LA 10 · VARGAS MACHUCA 211</span>
-        <span className="w-2 h-2 rounded-full bg-[#1E4FD8]" />
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">MENSUALIDAD S/ 180 DESDE EL 2.º MES</span>
-        <span className="w-2 h-2 rounded-full bg-[#1E4FD8]" />
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">ENTRENADORES CON LICENCIA FIFA</span>
-        {/* Duplicar para loop continuo */}
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">MATRÍCULA VERANO 2027 · S/ 380</span>
-        <span className="w-2 h-2 rounded-full bg-[#1E4FD8]" />
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">UNIFORME Y PRIMER MES INCLUIDOS</span>
-        <span className="w-2 h-2 rounded-full bg-[#1E4FD8]" />
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">CAMPO LA 10 · VARGAS MACHUCA 211</span>
-        <span className="w-2 h-2 rounded-full bg-[#1E4FD8]" />
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">MENSUALIDAD S/ 180 DESDE EL 2.º MES</span>
-        <span className="w-2 h-2 rounded-full bg-[#1E4FD8]" />
-        <span className="text-[#070C24] font-semibold uppercase tracking-[0.1em]">ENTRENADORES CON LICENCIA FIFA</span>
+      <div 
+        className="flex items-center whitespace-nowrap"
+        style={{ 
+          width: 'max-content',
+          animation: 'marquee 35s linear infinite'
+        }}
+        onMouseEnter={(e) => {
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            e.currentTarget.style.animationPlayState = 'paused'
+          }
+        }}
+        onMouseLeave={(e) => {
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            e.currentTarget.style.animationPlayState = 'running'
+          }
+        }}
+      >
+        {/* Primera copia */}
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }}>MACHUCA 211</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }}>MENSUALIDAD S/ 180 DESDE EL 2.º MES</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }}>ENTRENADORES CON LICENCIA FIFA</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }}>MATRÍCULA VERANO 2027 · S/ 380</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }}>UNIFORME Y PRIMER MES INCLUIDOS</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }}>CAMPO LA 10</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" />
+        
+        {/* Segunda copia para loop continuo */}
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }} aria-hidden="true">MACHUCA 211</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" aria-hidden="true" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }} aria-hidden="true">MENSUALIDAD S/ 180 DESDE EL 2.º MES</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" aria-hidden="true" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }} aria-hidden="true">ENTRENADORES CON LICENCIA FIFA</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" aria-hidden="true" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }} aria-hidden="true">MATRÍCULA VERANO 2027 · S/ 380</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" aria-hidden="true" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }} aria-hidden="true">UNIFORME Y PRIMER MES INCLUIDOS</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" aria-hidden="true" />
+        <span className="text-[#0B1426] font-semibold uppercase tracking-[0.1em]" style={{ fontSize: '15px', fontWeight: '600', paddingInline: '32px' }} aria-hidden="true">CAMPO LA 10</span>
+        <span className="w-2 h-2 rounded-full bg-[#2F5BEA]" aria-hidden="true" />
       </div>
     </div>
   </>
